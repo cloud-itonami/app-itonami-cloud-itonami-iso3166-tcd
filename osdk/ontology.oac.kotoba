@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-tcd
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tcdmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-tcd")
+  (:iri-base "https://itonami.cloud/ns/tcd-market-entry-compliance#")
+
+  (class :tcd-market-entry-compliance/BiddershoEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:tcd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tcd-market-entry-compliance/entityId)
+    (:required [:tcd-market-entry-compliance/entityId :tcd-market-entry-compliance/rccmRegistrationNumber :tcd-market-entry-compliance/dgiTaxId :tcd-market-entry-compliance/legalForm :tcd-market-entry-compliance/incorporationDate :tcd-market-entry-compliance/nationality :tcd-market-entry-compliance/genderClassification])
+    (:invariant "rccmRegistrationNumber must be non-nil and match the OHADA RCCM format pattern before the entity can participate in a ProcurementProcedure.")
+    (:meaning "Enforces that every BiddershoEntity must carry a valid RCCM registration number before entering any procurement procedure."))
+
+  (class :tcd-market-entry-compliance/ProcurementProcedure
+    (:extends [:kotoba/Resource])
+    (:implements [:tcd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tcd-market-entry-compliance/procedureId)
+    (:required [:tcd-market-entry-compliance/procedureId :tcd-market-entry-compliance/procedureType :tcd-market-entry-compliance/contractingAuthority :tcd-market-entry-compliance/estimatedValue :tcd-market-entry-compliance/publicationDate :tcd-market-entry-compliance/submissionDeadline :tcd-market-entry-compliance/status :tcd-market-entry-compliance/entityId :tcd-market-entry-compliance/bodyId])
+    (:invariant "isEligibleForPreference on BiddershoEntity must only be set to true when a linked StatutoryProvision with isPreferenceGate=true is in force")
+    (:meaning "Guards the Art.80/81 bid-preference evaluation logic, ensuring preference gates are only applied when the statutory provision is active."))
+
+  (class :tcd-market-entry-compliance/RegulatoryBody
+    (:extends [:kotoba/Resource])
+    (:implements [:tcd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tcd-market-entry-compliance/bodyId)
+    (:required [:tcd-market-entry-compliance/bodyId :tcd-market-entry-compliance/bodyType :tcd-market-entry-compliance/jurisdictionScope :tcd-market-entry-compliance/oversightLevel :tcd-market-entry-compliance/establishedDate :tcd-market-entry-compliance/isActive])
+    (:invariant "For any BiddershoEntity, the set of linked CompliancePhase records must form a totally ordered sequence by phaseOrder with no gaps or duplic")
+    (:meaning "Maintains sequential integrity of the compliance lifecycle for each bidder entity."))
+
+  (class :tcd-market-entry-compliance/CompliancePhase
+    (:extends [:kotoba/Resource])
+    (:implements [:tcd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tcd-market-entry-compliance/phaseId)
+    (:required [:tcd-market-entry-compliance/phaseId :tcd-market-entry-compliance/phaseName :tcd-market-entry-compliance/phaseOrder :tcd-market-entry-compliance/isMandatory :tcd-market-entry-compliance/startedAt :tcd-market-entry-compliance/completedAt :tcd-market-entry-compliance/phaseStatus :tcd-market-entry-compliance/entityId])
+    (:invariant "A ComplianceRecord's determiningBodyId must reference a RegulatoryBody whose isActive=true and bodyType is in {ARMP, DGCMP}.")
+    (:meaning "Ensures that only active ARMP or DGCMP bodies may issue compliance determinations."))
+
+  (class :tcd-market-entry-compliance/StatutoryProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:tcd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tcd-market-entry-compliance/provisionId)
+    (:required [:tcd-market-entry-compliance/provisionId :tcd-market-entry-compliance/articleNumber :tcd-market-entry-compliance/provisionTitle :tcd-market-entry-compliance/provisionText :tcd-market-entry-compliance/effectiveDate :tcd-market-entry-compliance/isPreferenceGate :tcd-market-entry-compliance/phaseId])
+    (:invariant "A StatutoryProvision linked to a CompliancePhase must have effectiveDate <= the phase's startedAt timestamp.")
+    (:meaning "Prevents reliance on repealed or not-yet-effective statutory provisions."))
+
+  (class :tcd-market-entry-compliance/ComplianceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tcd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :tcd-market-entry-compliance/recordId)
+    (:required [:tcd-market-entry-compliance/recordId :tcd-market-entry-compliance/determination :tcd-market-entry-compliance/determinedAt :tcd-market-entry-compliance/determiningBodyId :tcd-market-entry-compliance/evidenceSummary :tcd-market-entry-compliance/isEscalated :tcd-market-entry-compliance/bodyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An auditable record of a compliance determination made by a regulatory body for a bidder entity within a procurement procedure."))
+
+  (relation :tcd-market-entry-compliance/participatesInProcedure
+    (:from :tcd-market-entry-compliance/BiddershoEntity)
+    (:to :tcd-market-entry-compliance/ProcurementProcedure)
+    (:foreign-key :tcd-market-entry-compliance/entityId))
+
+  (relation :tcd-market-entry-compliance/overseesProcedure
+    (:from :tcd-market-entry-compliance/RegulatoryBody)
+    (:to :tcd-market-entry-compliance/ProcurementProcedure)
+    (:foreign-key :tcd-market-entry-compliance/bodyId))
+
+  (relation :tcd-market-entry-compliance/hasCompliancePhase
+    (:from :tcd-market-entry-compliance/BiddershoEntity)
+    (:to :tcd-market-entry-compliance/CompliancePhase)
+    (:foreign-key :tcd-market-entry-compliance/entityId))
+
+  (relation :tcd-market-entry-compliance/governedByProvision
+    (:from :tcd-market-entry-compliance/CompliancePhase)
+    (:to :tcd-market-entry-compliance/StatutoryProvision)
+    (:foreign-key :tcd-market-entry-compliance/phaseId))
+
+  (relation :tcd-market-entry-compliance/producesComplianceRecord
+    (:from :tcd-market-entry-compliance/RegulatoryBody)
+    (:to :tcd-market-entry-compliance/ComplianceRecord)
+    (:foreign-key :tcd-market-entry-compliance/bodyId))
+
+  (action :tcd-market-entry-compliance/register-bidder-entity
+    (:target :tcd-market-entry-compliance/BiddershoEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new bidder entity record with RCCM and DGI registration details, validating OHADA company-law requirements."))
+
+  (action :tcd-market-entry-compliance/initiate-procurement-procedure
+    (:target :tcd-market-entry-compliance/ProcurementProcedure)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new public-sector procurement procedure under the Code des Marchés Publics, setting publication date and submission deadline."))
+
+  (action :tcd-market-entry-compliance/advance-compliance-phase
+    (:target :tcd-market-entry-compliance/CompliancePhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a compliance phase from in-progress to completed, recording the completion timestamp and triggering downstream phase evaluation."))
+
+  (action :tcd-market-entry-compliance/issue-compliance-determination
+    (:target :tcd-market-entry-compliance/ComplianceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a formal compliance determination by a regulatory body for a bidder entity, including evidence summary and escalation status."))
+
+  (action :tcd-market-entry-compliance/evaluate-bid-preference
+    (:target :tcd-market-entry-compliance/BiddershoEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assess whether a bidder entity qualifies for national or gender preference under Art.80/81 of the Code des Marchés Publics."))
+
+)
