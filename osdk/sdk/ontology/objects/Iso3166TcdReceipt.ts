@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementProcedure } from './ProcurementProcedure.js';
-import type { ComplianceRecord } from './ComplianceRecord.js';
+import type { Iso3166TcdSchemeEntry } from './Iso3166TcdSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryBody {
+export namespace Iso3166TcdReceipt {
   export type PropertyKeys =
-    | 'bodyId'
-    | 'bodyType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'establishedDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'jurisdictionScope'
-    | 'oversightLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly issuedRecords: ComplianceRecord.ObjectSet;
-    readonly overseenProcedures: ProcurementProcedure.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166TcdSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BodyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bodyId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'BodyType'
-     */
-    readonly bodyType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace RegulatoryBody {
     /**
      *   property status: active
      *
-     *   display name: 'EstablishedDate'
-     */
-    readonly establishedDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace RegulatoryBody {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionScope'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdictionScope: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OversightLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly oversightLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace RegulatoryBody {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryBody, RegulatoryBody.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166TcdReceipt, Iso3166TcdReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryBody.Props = keyof RegulatoryBody.Props,
-  > = $Osdk.Instance<RegulatoryBody, OPTIONS, K>;
+    K extends keyof Iso3166TcdReceipt.Props = keyof Iso3166TcdReceipt.Props,
+  > = $Osdk.Instance<Iso3166TcdReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryBody.Props = keyof RegulatoryBody.Props,
+    K extends keyof Iso3166TcdReceipt.Props = keyof Iso3166TcdReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryBody extends $ObjectTypeDefinition {
+export interface Iso3166TcdReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryBody';
-  primaryKeyApiName: 'bodyId';
+  apiName: 'Iso3166TcdReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryBody.ObjectSet;
-    props: RegulatoryBody.Props;
-    linksType: RegulatoryBody.Links;
-    strictProps: RegulatoryBody.StrictProps;
-    requiredProps: 'bodyId';
-    apiName: 'RegulatoryBody';
-    description: 'An ARMP or DGCMP institutional body responsible for market-entry compliance oversight under the Code des Marchés Publics.';
-    displayName: 'Regulatory Body';
+    objectSet: Iso3166TcdReceipt.ObjectSet;
+    props: Iso3166TcdReceipt.Props;
+    linksType: Iso3166TcdReceipt.Links;
+    strictProps: Iso3166TcdReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166TcdReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-TCD.';
+    displayName: 'ISO3166-TCD Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface RegulatoryBody extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      issuedRecords: $ObjectMetadata.Link<ComplianceRecord, true>;
-      overseenProcedures: $ObjectMetadata.Link<ProcurementProcedure, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166TcdSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'bodyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BodyId'
+       *   display name: 'CanonicalTargetId'
        */
-      bodyId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BodyType'
-       */
-      bodyType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface RegulatoryBody extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstablishedDate'
-       */
-      establishedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface RegulatoryBody extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionScope'
+       *   display name: 'ReceiptId'
        */
-      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OversightLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      oversightLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface RegulatoryBody extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryBody';
+    rid: 'ri.Iso3166TcdReceipt';
     status: 'ACTIVE';
-    titleProperty: 'bodyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryBody = {
+export const Iso3166TcdReceipt = {
   type: 'object',
-  apiName: 'RegulatoryBody',
+  apiName: 'Iso3166TcdReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'bodyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryBody',
+    rid: 'ri.Iso3166TcdReceipt',
   },
-} satisfies RegulatoryBody & { internalDoNotUseMetadata: { rid: string } } as RegulatoryBody;
+} satisfies Iso3166TcdReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166TcdReceipt;

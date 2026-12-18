@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-tcd" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.tcdmarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166tcd" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Tcd" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Chad Public-Sector Market-Entry & Procurement Compliance" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for Chad's public-procurement compliance lifecycle under Décret N°2130/PR/2020 (Code des Marchés Publics), covering RCCM/DGI registration, ARMP/DGCMP oversight, and bid-preference ga" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/tcd-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-TCD Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-TCD: cloud-itonami-iso3166-tcd" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166TcdToRepositoryAnchor",
+    "fromObject": "Iso3166TcdSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166TcdToCanonicalParent",
+    "fromObject": "Iso3166TcdSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-tcd-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "BiddershoEntity": "entityId",
-  "ProcurementProcedure": "procedureId",
-  "RegulatoryBody": "bodyId",
-  "CompliancePhase": "phaseId",
-  "StatutoryProvision": "provisionId",
-  "ComplianceRecord": "recordId"
+  "Iso3166TcdSchemeEntry": "schemeEntryId",
+  "Iso3166TcdConceptNode": "conceptNodeId",
+  "Iso3166TcdCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166TcdReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-bidder-entity": {
-    "objectType": "BiddershoEntity",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166TcdSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "initiate-procurement-procedure": {
-    "objectType": "ProcurementProcedure",
-    "primaryKey": "procedureId"
+  "register-concept-node": {
+    "objectType": "Iso3166TcdConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "advance-compliance-phase": {
-    "objectType": "CompliancePhase",
-    "primaryKey": "phaseId"
-  },
-  "issue-compliance-determination": {
-    "objectType": "ComplianceRecord",
-    "primaryKey": "recordId"
-  },
-  "evaluate-bid-preference": {
-    "objectType": "BiddershoEntity",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166TcdCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
