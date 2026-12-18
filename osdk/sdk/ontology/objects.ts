@@ -1,6 +1,6 @@
-export { BiddershoEntity } from './objects/BiddershoEntity.js';
-export { CompliancePhase } from './objects/CompliancePhase.js';
-export { ComplianceRecord } from './objects/ComplianceRecord.js';
-export { ProcurementProcedure } from './objects/ProcurementProcedure.js';
-export { RegulatoryBody } from './objects/RegulatoryBody.js';
-export { StatutoryProvision } from './objects/StatutoryProvision.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Iso3166TcdConceptNode } from './objects/Iso3166TcdConceptNode.js';
+export { Iso3166TcdCrosswalkEdge } from './objects/Iso3166TcdCrosswalkEdge.js';
+export { Iso3166TcdReceipt } from './objects/Iso3166TcdReceipt.js';
+export { Iso3166TcdSchemeEntry } from './objects/Iso3166TcdSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
